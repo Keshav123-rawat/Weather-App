@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <link rel="shortcut icon" href="img/favicon.png" type="image/x-icon">
+
+
+  <title>Weather</title>
+  <!-- =========== STYLE ==========  -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+
+<body>
+
+  <!-- ================ NAV =============== -->
+  <nav>
+    <div class="logo">
+      <img src="img/Weather logo.png" alt="">
+    </div>
+
+    <div class="search-box">
+      <div class="search-bar">
+        <input id="searchInput" type="text" placeholder="Search City...">
+        <span onclick="searchWeather()"><i class="fa-solid fa-magnifying-glass"></i></span>
+      </div>
+      <button onclick="getLocationWeather()"><i class="fa-solid fa-location-arrow"></i> Use My Location</button>
+    </div>
+
+
+  </nav>
+
+  <!-- ===================== ERROR BOX =========== -->
+  <div id="errorBox" class="error-box"></div>
+
+  <!--============= TEAMPERATURE BOX =============-->
+  <div id="alertBox" class="alert-box"></div>
+
+  <!-- =============== WEATHER CONTAINER ================-->
+  <div class="weather-container">
+
+    <div class="weather-report">
+      <div>
+        <h2 id="city">City</h2>
+        <h3 id="temp">32<sup>o</sup>C</h3>
+      </div>
+
+      <div>
+        <img id="weatherIcon" src="img/sun.png" alt="weather">
+        <p id="desc">Partly Cloudy | </p>
+        <p id="feels">Feel like 34<sup>o</sup>C</p>
+        <p id="time">Last Updated: 14:35 IST</p>
+      </div>
+
+    </div>
+    <hr>
+
+
+    <div class="weather-info">
+      <div>
+        <h4>Humidity</h4>
+        <p id="humidity"> <i class="fa-solid fa-droplet"></i> 40%</p>
+      </div>
+
+      <div>
+        <h4>Wind Speed</h4>
+        <p id="wind">12 km/h</p>
+      </div>
+
+      <div>
+        <h4>Pressure</h4>
+        <p id="pressure">1012 hPa</p>
+      </div>
+
+      <div>
+        <h4>Sunrise</h4>
+        <p id="sunrise">06:12</p>
+      </div>
+
+      <div>
+        <h4>Sunset</h4>
+        <p id="sunset">19:05</p>
+      </div>
+
+    </div>
+
+
+  </div>
+
+  <!--============ CONVERTER CELSIUS TO FAHRENHEIT ============== -->
+  <div class="coverter">
+    <span><sup>o</sup>C</span>
+    <div id="toggleBtn" class="toggle-btn w-12 h-6 bg-gray-300 rounded-full flex items-center p-2 cursor-pointer">
+      <div id="circle" class="w-4 h-4 bg-white rounded-full shadow-md transition-all duration-300"></div>
+    </div>
+    <span>/ <sup>o</sup>F</span>
+
+
+
+  </div>
+
+  <!-- ============= FORECAST =============== -->
+  <!-- CARD BY JS -->
+  <div class="days-container" id="forecast"> </div>
+
+  <!-- =============== RECENT SEARCHE ============-->
+  <div class="recent-searches">
+    <p id="recent">Recent Searches:</p>
+  </div>
+
+  <!-- ============= JS FILE ============ -->
+  <script src="app.js"></script>
+</body>
+
+</html>
